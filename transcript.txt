@@ -1,0 +1,57 @@
+Adder Compiler — Transcript of 5 Test Examples
+================================================
+
+--- Example 1: five.snek ---
+Input:  5
+Output: 5
+
+$ cargo run -- test/five.snek test/five.s
+$ nasm -f elf64 test/five.s -o test/five.o
+$ ar rcs test/libfive.a test/five.o
+$ rustc -L test/ -lour_code:five runtime/start.rs -o test/five.run
+$ ./test/five.run
+5
+
+--- Example 2: add1_five.snek ---
+Input:  (add1 5)
+Output: 6
+
+$ cargo run -- test/add1_five.snek test/add1_five.s
+$ nasm -f elf64 test/add1_five.s -o test/add1_five.o
+$ ar rcs test/libadd1_five.a test/add1_five.o
+$ rustc -L test/ -lour_code:add1_five runtime/start.rs -o test/add1_five.run
+$ ./test/add1_five.run
+6
+
+--- Example 3: sub1_ten.snek ---
+Input:  (sub1 10)
+Output: 9
+
+$ cargo run -- test/sub1_ten.snek test/sub1_ten.s
+$ nasm -f elf64 test/sub1_ten.s -o test/sub1_ten.o
+$ ar rcs test/libsub1_ten.a test/sub1_ten.o
+$ rustc -L test/ -lour_code:sub1_ten runtime/start.rs -o test/sub1_ten.run
+$ ./test/sub1_ten.run
+9
+
+--- Example 4: negate_seven.snek ---
+Input:  (negate 7)
+Output: -7
+
+$ cargo run -- test/negate_seven.snek test/negate_seven.s
+$ nasm -f elf64 test/negate_seven.s -o test/negate_seven.o
+$ ar rcs test/libnegate_seven.a test/negate_seven.o
+$ rustc -L test/ -lour_code:negate_seven runtime/start.rs -o test/negate_seven.run
+$ ./test/negate_seven.run
+-7
+
+--- Example 5: nested.snek ---
+Input:  (add1 (sub1 (add1 73)))
+Output: 74
+
+$ cargo run -- test/nested.snek test/nested.s
+$ nasm -f elf64 test/nested.s -o test/nested.o
+$ ar rcs test/libnested.a test/nested.o
+$ rustc -L test/ -lour_code:nested runtime/start.rs -o test/nested.run
+$ ./test/nested.run
+74

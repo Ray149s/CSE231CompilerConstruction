@@ -1,0 +1,5 @@
+/target
+test/*.o
+test/*.a
+test/*.s
+test/*.run
