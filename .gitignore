@@ -1,0 +1,7 @@
+/target
+runtime/our_code.o
+runtime/libour_code.a
+tests/*.s
+tests/*.o
+tests/*.a
+tests/*.run
